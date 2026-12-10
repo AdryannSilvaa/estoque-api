@@ -1,0 +1,12 @@
+# Build
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+pacotes/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
