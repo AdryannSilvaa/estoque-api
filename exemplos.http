@@ -1,0 +1,45 @@
+### Requisições de exemplo (extensão REST Client do VS Code ou arquivo .http do Visual Studio)
+@api = http://localhost:8080
+
+### Listar produtos (com busca e paginação)
+GET {{api}}/api/produtos?busca=mouse&pagina=1&tamanhoPagina=10
+
+### Cadastrar produto
+POST {{api}}/api/produtos
+Content-Type: application/json
+
+{
+  "sku": "CAB-HDMI-2M",
+  "nome": "Cabo HDMI 2 metros",
+  "categoria": "Cabos",
+  "precoCusto": 12.50,
+  "precoVenda": 29.90,
+  "estoqueMinimo": 15
+}
+
+### Entrada de 50 unidades com custo unitário (recalcula o custo médio)
+POST {{api}}/api/produtos/1/entradas
+Content-Type: application/json
+
+{ "quantidade": 50, "custoUnitario": 170.00, "observacao": "NF 1234" }
+
+### Saída
+POST {{api}}/api/produtos/1/saidas
+Content-Type: application/json
+
+{ "quantidade": 3, "observacao": "Pedido 987" }
+
+### Ajuste de inventário (saldo contado = 58)
+POST {{api}}/api/produtos/1/ajustes
+Content-Type: application/json
+
+{ "quantidade": 58, "observacao": "Inventário mensal" }
+
+### Histórico (kardex)
+GET {{api}}/api/produtos/1/movimentacoes
+
+### Relatórios
+GET {{api}}/api/relatorios/resumo
+
+###
+GET {{api}}/api/relatorios/reposicao
